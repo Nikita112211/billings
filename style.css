@@ -1,0 +1,73 @@
+:root{
+  --ink:#1c2530; --steel:#35495e; --line:#c9d1d9; --paper:#fff;
+  --bg:#e9edf1; --accent:#e8590c; --accent-dark:#c24a09; --soft:#f3f5f7;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:14px}
+input,textarea,select,button{font:inherit;color:inherit}
+input,textarea{width:100%;border:1px solid transparent;background:transparent;padding:5px 6px;border-radius:3px;resize:vertical}
+input:hover,textarea:hover{border-color:var(--line)}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px;background:#fff}
+
+.toolbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  padding:10px 16px;background:var(--steel);color:#fff}
+.toolbar strong{margin-right:auto;font-size:16px}
+button,select{padding:7px 12px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);cursor:pointer}
+button:hover{background:var(--soft)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button.primary:hover{background:var(--accent-dark)}
+button.ghost{background:transparent;color:#fff;border-color:#8fa0b2}
+button.ghost:hover{background:#2a3b4d}
+
+.sheet{max-width:900px;margin:20px auto;background:var(--paper);padding:32px 36px;
+  border-top:8px solid var(--accent);box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.letterhead{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;
+  padding-bottom:16px;border-bottom:2px solid var(--steel)}
+.letterhead h1{margin:0;font-size:30px;letter-spacing:.5px;color:var(--steel)}
+.tag{margin:4px 0 0;color:var(--accent-dark);font-weight:600}
+.company-info{width:300px;text-align:right}
+.company-info input{text-align:right}
+
+h2{margin:0 0 6px;font-size:14px;color:var(--steel)}
+.meta{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;margin:20px 0}
+.bill-to input,.bill-to textarea{border-color:var(--line);margin-bottom:6px}
+.invoice-box label{display:flex;align-items:center;gap:8px;margin-bottom:6px;justify-content:space-between}
+.invoice-box input{width:150px;border-color:var(--line)}
+
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th{background:var(--steel);color:#fff;text-align:left;padding:8px 6px;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:2px;vertical-align:top}
+.c-sr{width:32px}.c-hsn{width:84px}.c-unit{width:78px}.c-num{width:84px}.c-amt{width:110px}.c-x{width:34px}
+td input,td textarea{padding:6px 4px}
+td.num input,td.amt{text-align:right}
+td.amt{padding:8px 6px;font-weight:600;white-space:nowrap}
+td.sr{padding:8px 6px;color:#6b7785}
+.del{border:none;background:none;color:#b42318;font-size:18px;padding:4px 8px}
+.del:hover{background:#fdecea}
+.row-actions{display:flex;gap:8px;margin:10px 0}
+
+.bottom{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;margin-top:18px}
+.notes textarea{border-color:var(--line);margin-bottom:10px;font-size:13px}
+.totals div{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.totals input{width:110px;text-align:right;border-color:var(--line)}
+.totals .grand{background:var(--soft);padding:10px 8px;font-size:17px;border-bottom:2px solid var(--steel)}
+.totals .due{color:var(--accent-dark);font-size:16px}
+.words{margin:16px 0;padding:10px 12px;background:var(--soft);border-left:4px solid var(--accent)}
+.sign{display:flex;justify-content:space-between;margin-top:56px}
+.sign div{border-top:1px solid var(--ink);padding-top:6px;min-width:200px;text-align:center}
+
+@media (max-width:700px){
+  .sheet{padding:18px 14px;margin:0}
+  .letterhead,.meta,.bottom{grid-template-columns:1fr;display:grid}
+  .company-info{width:100%;text-align:left}.company-info input{text-align:left}
+}
+@media print{
+  body{background:#fff}
+  .no-print{display:none!important}
+  .sheet{box-shadow:none;margin:0;padding:0;max-width:none}
+  input,textarea{border:none!important;resize:none}
+  th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .words,.totals .grand{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

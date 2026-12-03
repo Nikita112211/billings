@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahesh Engineering Works – Billing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="toolbar no-print">
+  <strong>Billing</strong>
+  <button id="btnNew">New bill</button>
+  <button id="btnSave">Save bill</button>
+  <select id="savedList"><option value="">Open saved bill…</option></select>
+  <button id="btnDelete" class="ghost">Delete</button>
+  <button id="btnPrint" class="primary">Print / Save PDF</button>
+</div>
+
+<main class="sheet">
+  <header class="letterhead">
+    <div>
+      <h1>Mahesh Engineering Works</h1>
+      <p class="tag">Pre-Engineered Buildings · Fabrication · Erection</p>
+    </div>
+    <div class="company-info">
+      <input id="coAddress" value="Your workshop address, Pimpri, Pune, Maharashtra">
+      <input id="coPhone" value="Phone: 00000 00000">
+      <input id="coGst" value="GSTIN: 27XXXXXXXXXXXXX">
+    </div>
+  </header>
+
+  <section class="meta">
+    <div class="bill-to">
+      <h2>Bill to</h2>
+      <input id="clName" placeholder="Client / company name">
+      <textarea id="clAddress" rows="2" placeholder="Client address"></textarea>
+      <input id="clGst" placeholder="Client GSTIN">
+      <input id="clSite" placeholder="Project / site location">
+    </div>
+    <div class="invoice-box">
+      <h2>Tax Invoice</h2>
+      <label>Invoice no. <input id="invNo"></label>
+      <label>Date <input id="invDate" type="date"></label>
+      <label>PO / Work order <input id="invPo"></label>
+    </div>
+  </section>
+
+  <div class="table-wrap">
+  <table id="items">
+    <thead>
+      <tr>
+        <th class="c-sr">#</th>
+        <th>Description of work / material</th>
+        <th class="c-hsn">HSN/SAC</th>
+        <th class="c-unit">Unit</th>
+        <th class="c-num">Qty</th>
+        <th class="c-num">Rate (₹)</th>
+        <th class="c-amt">Amount (₹)</th>
+        <th class="no-print c-x"></th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  </div>
+
+  <div class="row-actions no-print">
+    <button id="btnAddRow">+ Add item</button>
+    <select id="quickAdd">
+      <option value="">Quick add common item…</option>
+    </select>
+  </div>
+
+  <section class="bottom">
+    <div class="notes">
+      <h2>Bank details</h2>
+      <textarea id="bank" rows="4">Bank: ____________
+A/c name: Mahesh Engineering Works
+A/c no.: ____________
+IFSC: ____________</textarea>
+      <h2>Terms</h2>
+      <textarea id="terms" rows="4">1. Payment due within 15 days of invoice date.
+2. Material remains property of Mahesh Engineering Works until fully paid.
+3. Subject to Pune jurisdiction.</textarea>
+    </div>
+
+    <div class="totals">
+      <div><span>Sub total</span><b id="tSub">0.00</b></div>
+      <div><span>Discount (₹)</span><input id="discount" type="number" min="0" value="0"></div>
+      <div><span>GST rate (%)</span><input id="gstRate" type="number" min="0" value="18"></div>
+      <div><span>CGST</span><b id="tCgst">0.00</b></div>
+      <div><span>SGST</span><b id="tSgst">0.00</b></div>
+      <div class="grand"><span>Grand total</span><b id="tGrand">₹ 0.00</b></div>
+      <div><span>Advance received (₹)</span><input id="advance" type="number" min="0" value="0"></div>
+      <div class="due"><span>Balance due</span><b id="tDue">₹ 0.00</b></div>
+    </div>
+  </section>
+
+  <p class="words"><span>Amount in words:</span> <b id="words"></b></p>
+
+  <footer class="sign">
+    <div>Customer signature</div>
+    <div>For Mahesh Engineering Works<br><br>Authorised signatory</div>
+  </footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
